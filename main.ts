@@ -13,16 +13,18 @@ const SOL = Number(LAMPORTS_PER_SOL);
 // Entry filters (young curve + confirmed pressure).
 const MAX_AGE_SLOTS = 1800; // ~12 minutes at 0.4s slots
 const MIN_TRADES = 40;
-const MIN_BUYERS = 22;
+const MIN_BUYERS = 24;
 const MIN_BUY_SHARE = 0.88; // buy volume share of total volume
 const MIN_RISE = 1.8; // price vs first seen price
 const MIN_REAL_SOL = 3;
 const MAX_REAL_SOL = 25;
 const RECENT_SLOTS = 250;
-const MIN_RECENT_BUY_SHARE = 0.7;
+const MIN_RECENT_BUY_SHARE = 0.75;
 
-// Sizing and exits.
-const BASE_SIZE_SOL = 0.12;
+// Sizing and exits. Revision after dev grade: V1 net was thin and
+// tail-dependent (stress median negative), so size down a notch and
+// demand broader, more recent buyer confirmation before entering.
+const BASE_SIZE_SOL = 0.1;
 const MIN_SIZE_SOL = 0.02;
 const STOP_LOSS = 0.88; // sell at -12% of cost value
 const TAKE_PROFIT = 3.5; // sell at +250%: the tail pays for the many small stops
